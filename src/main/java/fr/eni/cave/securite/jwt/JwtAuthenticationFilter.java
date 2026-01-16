@@ -33,7 +33,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                                     FilterChain filterChain) throws ServletException, IOException {
         String auth = request.getHeader("Authorization");
 
-        if(auth != null && !auth.startsWith("Bearer")) {
+        if(auth == null || !auth.startsWith("Bearer")) {
             filterChain.doFilter(request, response);
             return;
         }
@@ -43,7 +43,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         // Extraire userName depuis le token
         String userName = jwtService.extractUserName(jwt);
-        if(userName == null && SecurityContextHolder.getContext().getAuthentication() == null) {
+        if(userName != null && SecurityContextHolder.getContext().getAuthentication() == null) {
             // Je ne suis pas autentifié
             UserDetails userDetails = userDetailsService.loadUserByUsername(userName);
 

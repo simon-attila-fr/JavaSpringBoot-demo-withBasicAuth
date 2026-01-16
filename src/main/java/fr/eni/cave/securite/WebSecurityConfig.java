@@ -29,7 +29,8 @@ public class WebSecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests((authorize) -> authorize
-                                .requestMatchers(HttpMethod.GET,"/caveavin/bouteilles").permitAll()
+                                .requestMatchers("/caveavin/auth").permitAll()
+                                .requestMatchers(HttpMethod.GET,"/caveavin/bouteilles").authenticated()
                                 .requestMatchers(HttpMethod.GET, "/caveavin/paniers/**").hasAnyRole("CLIENT", "OWNER")
 //                                .requestMatchers(HttpMethod.POST, "/caveavin/paniers/*").hasAnyRole( "OWNER")
 //                                .requestMatchers(HttpMethod.PUT, "/caveavin/paniers/*").hasAnyRole( "CLIENT")
